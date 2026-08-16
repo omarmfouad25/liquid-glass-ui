@@ -42,7 +42,7 @@ function VideoPlane({ url }: { url: string }) {
  * IMPORTANT: Do not import this component directly in Server Components.
  * Use GlassSceneClient.tsx (the dynamic SSR-safe wrapper) instead.
  *
- * z-index: 0 — all HTML content should be z-index: 10 (relative)
+ * z-index: 0: all HTML content should be z-index: 10 (relative)
  */
 export default function GlassScene({ videoUrl }: { videoUrl: string }) {
   return (

@@ -1,12 +1,12 @@
 /*
-  liquid-glass-ui — 3-Tier Glass CSS System
+  liquid-glass-ui · 3-Tier Glass CSS System
   ==========================================
   Paste this block inside @layer components in your globals.css.
 
   Tiers:
-    .glass-panel  — heavy  (60px blur) — page overlays, feature sections
-    .glass-card   — medium (30px blur) — nested cards, stat blocks
-    .glass-pill   — light  (16px blur) — buttons, nav items, tags
+    .glass-panel  ·  heavy  (60px blur): page overlays, feature sections
+    .glass-card   ·  medium (30px blur): nested cards, stat blocks
+    .glass-pill   ·  light  (16px blur): buttons, nav items, tags
 
   Border technique:
     The ::before pseudo-element + padding: 1px + mask-composite: exclude
@@ -41,7 +41,7 @@
     mask-composite: exclude;
   }
 
-  /* ── PANEL — heavy ── */
+  /* ── PANEL · heavy ── */
   .glass-panel {
     background: rgba(0,0,0,0.35);
     backdrop-filter: blur(60px) saturate(180%);
@@ -61,7 +61,7 @@
     );
   }
 
-  /* ── CARD — medium ── */
+  /* ── CARD · medium ── */
   .glass-card {
     background: rgba(0,0,0,0.28);
     backdrop-filter: blur(30px) saturate(160%);
@@ -81,7 +81,7 @@
     );
   }
 
-  /* ── PILL — light ── */
+  /* ── PILL · light ── */
   .glass-pill {
     background: rgba(0,0,0,0.22);
     backdrop-filter: blur(16px) saturate(150%);

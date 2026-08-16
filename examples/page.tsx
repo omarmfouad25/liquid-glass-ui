@@ -1,21 +1,21 @@
 /**
- * liquid-glass-ui — Two-Panel Hero Layout
+ * liquid-glass-ui · Two-Panel Hero Layout
  * ========================================
  * Replace all CAPS_PLACEHOLDER values with your content.
  *
  * Layer system:
- *   z-0  GlassSceneClient  (absolute, fills screen — the video)
- *   z-10 Layout content    (relative — all HTML on top of video)
+ *   z-0  GlassSceneClient  (absolute, fills screen: the video)
+ *   z-10 Layout content    (relative: all HTML on top of video)
  *
  * Panel structure:
- *   Left  (w-full → lg:w-[52%]) — primary content: nav, h1, CTA, quote
- *   Right (hidden → lg:flex w-[48%]) — secondary: social, stats, feature cards
+ *   Left  (w-full → lg:w-[52%]): primary content: nav, h1, CTA, quote
+ *   Right (hidden → lg:flex w-[48%]): secondary: social, stats, feature cards
  */
 
 import GlassSceneClient from '@/components/GlassSceneClient'
 import { ArrowRight, Github, Twitter, Linkedin, Sparkles, Users, Zap, Shield } from 'lucide-react'
 
-// ── Configuration — replace these with your brief ──────────────────────────
+// ── Configuration · replace these with your brief ──────────────────────────
 
 const VIDEO_URL = '/your-background-video.mp4'
 const BRAND_NAME = 'Brand'
@@ -73,10 +73,10 @@ export default function HeroPage() {
         ════════════════════════════════════════ */}
         <div className="relative w-full lg:w-[52%] flex flex-col min-h-screen">
 
-          {/* Glass overlay — pointer-events-none so it doesn't block clicks */}
+          {/* Glass overlay · pointer-events-none so it doesn't block clicks */}
           <div className="glass-panel absolute inset-4 lg:inset-6 rounded-3xl pointer-events-none" />
 
-          {/* Content layer — relative so it sits on top of the glass overlay */}
+          {/* Content layer · relative so it sits on top of the glass overlay */}
           <div className="relative flex flex-col min-h-screen px-10 py-8">
 
             {/* ── Nav ── */}
@@ -98,7 +98,7 @@ export default function HeroPage() {
               </div>
             </nav>
 
-            {/* ── Hero — vertically centered ── */}
+            {/* ── Hero · vertically centered ── */}
             <div className="flex-1 flex flex-col items-start justify-center gap-6">
 
               {/* Tag pills */}
@@ -113,7 +113,7 @@ export default function HeroPage() {
                 ))}
               </div>
 
-              {/* H1 — serif italic on accent word(s) only */}
+              {/* H1 · serif italic on accent word(s) only */}
               <h1 className="text-6xl lg:text-7xl font-medium tracking-[-0.05em] text-white leading-tight max-w-lg">
                 Build{' '}
                 <em style={{ fontFamily: 'var(--font-source-serif)', fontStyle: 'italic' }}>
@@ -142,7 +142,7 @@ export default function HeroPage() {
                 <em style={{ fontFamily: 'var(--font-source-serif)', fontStyle: 'italic' }}>
                   &ldquo;{BOTTOM_QUOTE.text}&rdquo;
                 </em>
-                {' '}— {BOTTOM_QUOTE.attribution}
+                {' '}· {BOTTOM_QUOTE.attribution}
               </p>
             </footer>
           </div>
@@ -156,7 +156,7 @@ export default function HeroPage() {
 
           {/* ── Top bar ── */}
           <div className="flex items-center justify-between">
-            {/* Social links — hover changes color, not scale */}
+            {/* Social links · hover changes color, not scale */}
             <div className="glass-pill rounded-full px-4 py-2 flex items-center gap-4">
               {[
                 { icon: <Github className="w-4 h-4" />, href: '#' },
@@ -189,7 +189,7 @@ export default function HeroPage() {
             <p className="text-white/50 text-xs mt-1">creators building with us</p>
           </div>
 
-          {/* ── Feature cards — pushed to bottom ── */}
+          {/* ── Feature cards · pushed to bottom ── */}
           <div className="mt-auto">
             <div className="glass-panel rounded-[2.5rem] p-6">
               <p className="text-xs text-white/50 uppercase tracking-widest mb-4">

@@ -4,13 +4,13 @@
 Build hero sections, landing pages, and marketing UIs with a liquid glass / glassmorphism aesthetic over a video or image background. Encodes the exact technical patterns that produced Bloom-quality results.
 
 ## When to Use
-Invoked when building a hero, landing page, or marketing UI with glass panels over a video or image background. Captures the Bloom design system — 3-tier glass, XOR border technique, strict grayscale color constraint, Poppins + Source Serif 4 pairing, and full micro-interaction spec.
+Invoked when building a hero, landing page, or marketing UI with glass panels over a video or image background. Captures the Bloom design system: 3-tier glass, XOR border technique, strict grayscale color constraint, Poppins + Source Serif 4 pairing, and full micro-interaction spec.
 
 ---
 
-## Step 1 — Parse the Design Brief
+## Step 1 · Parse the Design Brief
 
-Extract these 8 parameters from the user's message. Apply sensible defaults for any that are missing — do not block execution.
+Extract these 8 parameters from the user's message. Apply sensible defaults for any that are missing: do not block execution.
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
@@ -25,7 +25,7 @@ Extract these 8 parameters from the user's message. Apply sensible defaults for 
 
 ---
 
-## Step 2 — Check Project Setup
+## Step 2 · Check Project Setup
 
 Before writing any files:
 1. Confirm Next.js App Router + Tailwind CSS + lucide-react are installed
@@ -38,9 +38,9 @@ Before writing any files:
 
 ---
 
-## Step 3 — Write `globals.css` (3-Tier Glass System)
+## Step 3 · Write `globals.css` (3-Tier Glass System)
 
-Inject the following under `@layer components`. This is the canonical glass tier system — do not simplify or alter the values.
+Inject the following under `@layer components`. This is the canonical glass tier system: do not simplify or alter the values.
 
 ```css
 @layer components {
@@ -62,7 +62,7 @@ Inject the following under `@layer components`. This is the canonical glass tier
     mask-composite: exclude;
   }
 
-  /* ── PANEL — heavy (overlays, feature containers) ── */
+  /* ── PANEL · heavy (overlays, feature containers) ── */
   .glass-panel {
     background: rgba(0,0,0,0.35);
     backdrop-filter: blur(60px) saturate(180%);
@@ -78,7 +78,7 @@ Inject the following under `@layer components`. This is the canonical glass tier
     );
   }
 
-  /* ── CARD — medium (nested cards inside panels) ── */
+  /* ── CARD · medium (nested cards inside panels) ── */
   .glass-card {
     background: rgba(0,0,0,0.28);
     backdrop-filter: blur(30px) saturate(160%);
@@ -94,7 +94,7 @@ Inject the following under `@layer components`. This is the canonical glass tier
     );
   }
 
-  /* ── PILL — light (buttons, tags, nav items) ── */
+  /* ── PILL · light (buttons, tags, nav items) ── */
   .glass-pill {
     background: rgba(0,0,0,0.22);
     backdrop-filter: blur(16px) saturate(150%);
@@ -114,7 +114,7 @@ Inject the following under `@layer components`. This is the canonical glass tier
 
 ---
 
-## Step 4 — Write `layout.tsx`
+## Step 4 · Write `layout.tsx`
 
 ```tsx
 import { Poppins, Source_Serif_4 } from 'next/font/google'
@@ -148,7 +148,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ---
 
-## Step 5 — Write `GlassScene.tsx` + `GlassSceneClient.tsx`
+## Step 5 · Write `GlassScene.tsx` + `GlassSceneClient.tsx`
 
 ### `components/GlassScene.tsx`
 ```tsx
@@ -208,16 +208,16 @@ export default function GlassSceneClient({ videoUrl }: { videoUrl: string }) {
 ```
 
 **Critical rules:**
-- Both files must have `'use client'` — WebGL/video cannot run on the server
+- Both files must have `'use client'`: WebGL and video cannot run on the server
 - The `dynamic(..., { ssr: false })` wrapper is required in Next.js App Router
 - Canvas gets `position: absolute, inset: 0, z-index: 0`
 - All HTML content gets `position: relative, z-index: 10`
 
 ---
 
-## Step 6 — Write `page.tsx`
+## Step 6 · Write `page.tsx`
 
-### Color system (strict grayscale — never add brand colors to glass)
+### Color system (strict grayscale: never add brand colors to glass)
 ```
 text-white          → primary headings
 text-white/80       → secondary text, card titles
@@ -263,7 +263,7 @@ Descriptions: text-xs leading-relaxed
           </div>
         </nav>
 
-        {/* Hero — vertically centered */}
+        {/* Hero · vertically centered */}
         <div className="flex-1 flex flex-col items-start justify-center gap-6">
           {/* Tag pills */}
           <div className="flex gap-2">
@@ -299,14 +299,14 @@ Descriptions: text-xs leading-relaxed
               <em style={{ fontFamily: 'var(--font-source-serif)', fontStyle: 'italic' }}>
                 "{BOTTOM_QUOTE.text}"
               </em>
-              {' '}— {BOTTOM_QUOTE.attribution}
+              {' '}· {BOTTOM_QUOTE.attribution}
             </p>
           </footer>
         )}
       </div>
     </div>
 
-    {/* RIGHT PANEL — desktop only */}
+    {/* RIGHT PANEL · desktop only */}
     <div className="hidden lg:flex w-[48%] flex-col p-6 gap-4">
       {/* Top bar */}
       <div className="flex items-center justify-between">
@@ -323,7 +323,7 @@ Descriptions: text-xs leading-relaxed
         {/* community/stats content */}
       </div>
 
-      {/* Feature cards — pushed to bottom */}
+      {/* Feature cards · pushed to bottom */}
       <div className="mt-auto">
         <div className="glass-panel rounded-[2.5rem] p-6">
           {/* 2-column inner cards */}
@@ -348,7 +348,7 @@ Descriptions: text-xs leading-relaxed
 
 ---
 
-## Step 7 — Apply Micro-interactions (No Exceptions)
+## Step 7 · Apply Micro-interactions (No Exceptions)
 
 Apply to **every** interactive element. Missing these degrades perceived quality.
 
@@ -360,7 +360,7 @@ Apply to **every** interactive element. Missing these degrades perceived quality
 
 ---
 
-## Step 8 — Verify
+## Step 8 · Verify
 
 ```bash
 npx tsc --noEmit
@@ -370,7 +370,7 @@ npm run dev
 **Mental checklist before shipping:**
 - [ ] Video loads and fills the viewport (object-cover behavior)
 - [ ] All three glass tiers are visually distinct (blur depth visible)
-- [ ] No color in the UI — everything is white + opacity
+- [ ] No color in the UI: everything is white + opacity
 - [ ] Hover scales work on every interactive element
 - [ ] Right panel is hidden on mobile (`hidden lg:flex`)
 - [ ] `npx tsc --noEmit` exits with zero errors
@@ -380,15 +380,15 @@ npm run dev
 
 ## Design Philosophy (Reference)
 
-> The video provides all color. The glass panels stay achromatic. This constraint is what makes the design feel premium — the panels become windows, not surfaces.
+> The video provides all color. The glass panels stay achromatic. This constraint is what makes the design feel premium: the panels become windows, not surfaces.
 
 Six dimensions that define Bloom-quality glass UI:
 
 | Dimension | Rule |
 |-----------|------|
-| Glass tiers | 3 named tiers: panel / card / pill — never invent new values |
-| Border technique | `::before` + `padding: 1px` + `mask-composite: exclude` — never use `border` |
-| Color constraint | Strict grayscale — the video provides all color |
+| Glass tiers | 3 named tiers: panel / card / pill · never invent new values |
+| Border technique | `::before` + `padding: 1px` + `mask-composite: exclude` · never use `border` |
+| Color constraint | Strict grayscale: the video provides all color |
 | Font strategy | Poppins for all structure; Source Serif 4 italic for h1 accent + quote only |
 | Opacity hierarchy | white → /80 → /60 → /50 (text); /15 → /10 (bg); /30 (dividers) |
 | Micro-interactions | `hover:scale-105 active:scale-95` on every interactive element, always |
